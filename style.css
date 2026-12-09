@@ -740,11 +740,38 @@ hr {
   box-shadow: 4px 4px 0px #e60012;
 }
 
+
 .cert-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr); 
-  gap: 20px;
-  margin-top: 15px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 15px;
+
+    max-height: 450px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 5px 10px 10px 5px;
+    scrollbar-width: thin;
+    scrollbar-color: #e60012 #222;
+}
+
+/* Chrome, Edge, Firefox dışındaki WebKit tarayıcıları */
+.cert-grid::-webkit-scrollbar {
+    width: 9px;
+}
+
+.cert-grid::-webkit-scrollbar-track {
+    background: #222;
+}
+
+.cert-grid::-webkit-scrollbar-thumb {
+    background: #e60012;
+    border: 2px solid #222;
+}
+
+.cert-grid::-webkit-scrollbar-thumb:hover {
+    background: #ff2638;
 }
 
 .cert-thumb {
