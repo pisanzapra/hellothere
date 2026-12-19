@@ -388,7 +388,7 @@ body.time-stop-invert .btn-troll-yes {
   letter-spacing: 1px;
 }
 
-.checkout-plan span {
+.checkout-plan .plan-month {
   color: #aaa;
   font-size: 1rem;
 }

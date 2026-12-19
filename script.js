@@ -79,8 +79,30 @@ function bubble(name) {
   return lang === 'tr' ? 'speech/tr/' + name : 'speech/' + name;
 }
 
+// seçenekler ve ödeme ekranı, ingilizcesi html'de duruyor
+const trText = {
+  learn: 'Onu tanımak istiyorum',
+  subq: 'Ona abone olabilir miyim?',
+  exit: 'Çıkmak istiyorum',
+  subscribe: 'Abone Ol',
+  checkout: 'ÖDEME',
+  plan: 'Tek Hayran Paketi',
+  month: '/ ay',
+  method: 'Ödeme yöntemini seç:',
+  coffee: 'Bir Kahve',
+  tea: 'Bir Bardak Çay',
+  tool: 'TOOL Konser Bileti',
+  card: 'Kredi Kartı',
+  paid: 'ÖDEME ALINDI'
+};
+
 function applyLang() {
   document.getElementById('lang-toggle').textContent = lang === 'tr' ? 'EN' : 'TR';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    if (!el.dataset.en) el.dataset.en = el.textContent;
+    el.textContent = lang === 'tr' ? trText[el.dataset.i18n] : el.dataset.en;
+  });
+  if (lastPay) document.getElementById('pay-message').textContent = payReplies[lang][lastPay];
   // ekrandaki baloncuğu da anında çevir
   ['igor-scene', 'omer-scene'].forEach(id => {
     const img = document.getElementById(id);
@@ -148,11 +170,20 @@ function advanceOmerDialogue() {
 }
 
 const payReplies = {
-  coffee: "Buy Me a Coffee is under construction. How about a glass of tea instead?",
-  tea: "Accepted. Tulip glass only, I'm not negotiating.",
-  tool: "Accepted. See you there in 10,000 days.",
-  card: "Card declined. We only take caffeine and concert tickets here."
+  en: {
+    coffee: "Buy Me a Coffee is under construction. How about a glass of tea instead?",
+    tea: "Accepted. Tulip glass only, I'm not negotiating.",
+    tool: "Accepted. See you there in 10,000 days.",
+    card: "Card declined. We only take caffeine and concert tickets here."
+  },
+  tr: {
+    coffee: "Buy Me a Coffee yapım aşamasında. Onun yerine bir çaya ne dersin?",
+    tea: "Kabul edildi. Sadece ince belli bardakta, pazarlık yok.",
+    tool: "Kabul edildi. 10.000 gün sonra konserde görüşürüz.",
+    card: "Kart reddedildi. Burada sadece kafein ve konser bileti geçiyor."
+  }
 };
+let lastPay = null;
 
 function openCheckout() {
   playSelectSound();
@@ -162,7 +193,8 @@ function openCheckout() {
 
 function pay(method) {
   playSelectSound();
-  document.getElementById('pay-message').textContent = payReplies[method];
+  lastPay = method;
+  document.getElementById('pay-message').textContent = payReplies[lang][method];
   if (method === 'card') return; // kart geçmez
   if (method === 'coffee') { // bmc hesabı açılana kadar çaya yönlendir
     document.querySelector('.pay-btn[data-pay="tea"]').classList.add('nudge');
@@ -178,6 +210,7 @@ function resetCheckout() {
   const box = document.getElementById('checkout');
   if (btn) btn.style.display = '';
   if (box) box.classList.remove('visible');
+  lastPay = null;
   document.getElementById('pay-message').textContent = '';
   document.getElementById('pay-stamp').classList.remove('visible');
   document.querySelectorAll('.pay-btn').forEach(b => { b.disabled = false; b.classList.remove('nudge'); });
