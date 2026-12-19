@@ -148,7 +148,7 @@ function advanceOmerDialogue() {
 }
 
 const payReplies = {
-  coffee: "Buy Me a Coffee is under construction 🚧 How about a glass of tea instead?",
+  coffee: "Buy Me a Coffee is under construction. How about a glass of tea instead?",
   tea: "Accepted. Tulip glass only, I'm not negotiating.",
   tool: "Accepted. See you there in 10,000 days.",
   card: "Card declined. We only take caffeine and concert tickets here."
