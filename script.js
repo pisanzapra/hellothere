@@ -202,7 +202,7 @@ function pay(method) {
   }
 
   document.querySelectorAll('.pay-btn').forEach(b => { b.disabled = true; b.classList.remove('nudge'); });
-  document.getElementById('pay-stamp').classList.add('visible');
+  // document.getElementById('pay-stamp').classList.add('visible'); // damga kapalı
 }
 
 function resetCheckout() {
@@ -212,7 +212,6 @@ function resetCheckout() {
   if (box) box.classList.remove('visible');
   lastPay = null;
   document.getElementById('pay-message').textContent = '';
-  document.getElementById('pay-stamp').classList.remove('visible');
   document.querySelectorAll('.pay-btn').forEach(b => { b.disabled = false; b.classList.remove('nudge'); });
 }
 
