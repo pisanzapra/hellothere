@@ -49,7 +49,7 @@ function applyTheme(id) {
         .then(() => { suppressAudioStateEvents = false; })
         .catch(() => {
           suppressAudioStateEvents = false;
-          console.log("Tarayıcı autoplay engeli: İlk tıklamayı bekliyor.");
+          console.log("autoplay yemedi, tıklamayı bekliyoz");
         });
     } else {
       suppressAudioStateEvents = false;
@@ -71,7 +71,7 @@ function toggleAudio() {
   }
 }
 
-// IGOR İNTERAKTİF SOHBET SİSTEMİ (görsel tabanlı)
+// igor konuşmaları
 let hasLeftMainScreen = false; 
 
 function showChoices() {
@@ -112,7 +112,7 @@ function resetDialogue() {
   if (choicesContainer) choicesContainer.style.display = 'none';
 }
 
-// ÖMER'İN SUBSCRIPTION DİYALOĞU
+// subscription'da ben konuşuyorum
 let omerDialogueStep = 0;
 
 function advanceOmerDialogue() {
@@ -196,9 +196,17 @@ function attemptQuit() {
   try { window.close(); } catch (e) {}
 }
 
+// her seste yeni context açınca bir süre sonra ses kesiliyordu, tek tane yeter
+let sfxCtx = null;
+function getSfxCtx() {
+  if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (sfxCtx.state === 'suspended') sfxCtx.resume();
+  return sfxCtx;
+}
+
 function playHoverSound() {
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = getSfxCtx();
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sawtooth';
@@ -215,7 +223,7 @@ function playHoverSound() {
 
 function playSelectSound() {
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = getSfxCtx();
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'square';
@@ -237,7 +245,7 @@ document.querySelectorAll('.menu-item, .p5-choice-btn').forEach(item => {
 // ZA WARUDO efekti
 function playTimeStopSound() {
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = getSfxCtx();
     const now = ctx.currentTime;
     const duration = 3; 
 
@@ -341,6 +349,7 @@ let sudoMode = false;
 
 document.addEventListener('keydown', (e) => {
   if(!e.key) return; 
+  if (e.key === 'Escape') closeModal();
   keyBuffer += e.key.toLowerCase();
   if (keyBuffer.length > 20) keyBuffer = keyBuffer.slice(-20);
 

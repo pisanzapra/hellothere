@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta name="google-site-verification" content="fqSbicfnZBAJK_EVeOvv7kmT61uOnLjbSB8tosHuNlg" />
   <meta charset="UTF-8">
@@ -17,12 +17,12 @@
   <button id="audio-toggle" class="audio-toggle" onclick="toggleAudio()" aria-label="Müziği aç/kapat">🔊</button>
   <audio id="bgm" loop></audio>
 
-  <!-- TAM EKRAN SERTİFİKA GÖRÜNTÜLEYİCİ (MODAL) -->
+  <!-- sertifika büyütme -->
   <div id="cert-modal" class="modal" onclick="closeModal()">
     <img id="modal-img" src="" alt="Certificate">
   </div>
 
-  <!-- ANA MENÜ (VELVET ROOM) -->
+  <!-- velvet room -->
   <div id="screen-main" class="screen active">
     <div class="velvet-overlay"></div>
 
@@ -44,13 +44,13 @@
       </div>
     </div>
 
-    <!-- Igor ve Konuşma Balonu (Görsel) -->
+    <!-- igor -->
     <div class="dialogue-section">
       <img id="igor-scene" class="dialogue-scene" src="speech/igor-welcome.png" alt="Igor" onclick="showChoices()">
     </div>
   </div>
 
-  <!-- GET TO KNOW ME -->
+  <!-- get to know me -->
   <div id="screen-gtk" class="screen">
     <button class="back-btn" onclick="showScreen('main')">◀ MENU</button>
     
@@ -67,10 +67,10 @@
     </div>
 
     <div class="persona-container">
-      <!-- Sağ Detay Paneli -->
+      <!-- sağ panel -->
       <div id="content-panel" class="content-panel">
 
-        <!-- STATS / ABOUT -->
+        <!-- stats -->
         <div id="stats" class="section-content active">
           <div class="stats-logos">
             <img class="uni-logo" src="figures/itu-logo.png" alt="İTÜ logo">
@@ -82,7 +82,7 @@
               <h2>CHARACTER STATS</h2>
               <p><strong>Name:</strong> Ömer Kaan Keskiner</p>
               <p><strong>Role:</strong> Researcher at Istanbul Technical University and IZU NAR</p>
-              <p><strong>Education:</strong> M.Sc. Student, Nuclear Researches at ITU </p>
+              <p><strong>Education:</strong> M.Sc. Student, Nuclear Energy Engineering at ITU</p>
             </div>
           </div>
           <hr>
@@ -96,7 +96,7 @@
           </ul>
         </div>
 
-        <!-- WORK / EMPLOYMENT HISTORY & CLUBS -->
+        <!-- iş + kulüpler -->
 
 <div id="work" class="section-content">
 
@@ -156,7 +156,7 @@
 </div>
 
 </div>
-<!-- EDU / EDUCATION -->
+<!-- edu -->
 
 <div id="edu" class="section-content">
     <h2>EDUCATION</h2>
@@ -188,7 +188,7 @@
 
 </div>
 
-        <!-- EQUIP / PROJECTS -->
+        <!-- projeler -->
         <div id="equip" class="section-content">
           <h2>EQUIPPED PROJECTS</h2>
           <div class="project-card">
@@ -197,18 +197,18 @@
 	    <a href="https://indico.cern.ch/event/1675062/contributions/7121786/attachments/3294200/5891115/OmerKaanKESKINER_YEFIST26.pdf" target="_blank" rel="noopener">Details</a>
           </div>
 	<div class="project-card">
-            <h4>Triangala <span class="date">On Going</span></h4>
+            <h4>Triangala <span class="date">Ongoing</span></h4>
             <p>Working on a TD-learning based agent for classic Turkish game, Mangala for 3+ players.</p>
 	    <a href="https://github.com/pisanzapra/triangala" target="_blank" rel="noopener">GitHub</a>
           </div>
           <div class="project-card">
-            <h4>PETcycle <span class="date">On Going</span></h4>
+            <h4>PETcycle <span class="date">Ongoing</span></h4>
             <p>Currently working on recycling PET-based materials and outdated scintillators with the aim of repurposing them for advanced applications. The project involves processing these materials to make them suitable for 3D printing and fabricating new, efficient scintillators.</p>
 	    <a href="https://nar.izu.edu.tr" target="_blank" rel="noopener">Details</a>
           </div>
           <div class="project-card">
             <h4>PlatformBot <span class="date">2024</span></h4>
-            <p>Developed an UGV (Unmanned Ground Vehicle) capable of random navigation within a defined area, with an IMU-based, three-axis dynamic landing platform simulating the sea surface and its randomness.</p>
+            <p>Developed a UGV (Unmanned Ground Vehicle) capable of random navigation within a defined area, with an IMU-based, three-axis dynamic landing platform simulating the sea surface and its randomness.</p>
 	    <a href="https://github.com/pisanzapra/platformbot" target="_blank" rel="noopener">GitHub</a>
           </div>
           <div class="project-card">
@@ -218,16 +218,16 @@
           </div>
           <div class="project-card">
             <h4>My Limitless Holiday <span class="date">2018-2019</span></h4>
-            <p>Developed a mobile application included with many sensors and indicators supporting inclusive holidays for people with disabilities. Developed for Android as a proof of concept.</p>
+            <p>Developed a mobile application with many sensors and indicators supporting inclusive holidays for people with disabilities. Developed for Android as a proof of concept.</p>
 	    <a href="https://github.com/pisanzapra/TatilimEngelsiz" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
 
-        <!-- QUESTS (ACHIEVEMENTS & CERTS) -->
+        <!-- quests -->
         <div id="quests" class="section-content">
           <div class="quest-card">
             <div class="quest-card-inner">
-              <!-- KARTIN ÖN YÜZÜ: ACHIEVEMENTS -->
+              <!-- ön yüz -->
               <div class="quest-card-front">
                 <div class="card-header-flex">
                   <h2>ACHIEVEMENTS</h2>
@@ -239,7 +239,7 @@
                 <p>• Üsküdar University 7th Science and Ideas Festival Award (2019): Medal &amp; certificate for "My Limitless Holiday"</p>
 				<p>• Sungkyunkwan University - Korean Starter Pack: Beginner</p>
               </div>
-              <!-- KARTIN ARKA YÜZÜ: CERTIFICATES -->
+              <!-- arka yüz -->
               <div class="quest-card-back">
                 <div class="card-header-flex">
                   <h2>CERTIFICATES</h2>
@@ -259,7 +259,7 @@
           </div>
         </div>
 
-        <!-- SYSTEM / HOBBIES & CONTACT -->
+        <!-- hobiler, iletişim -->
         <div id="system" class="section-content">
           <h2>INTERESTS &amp; CONTACT</h2>
           <p><strong>Hobbies:</strong> Video games, music &amp; musical instruments, reading, drawing</p>
@@ -278,7 +278,7 @@
     </div>
   </div>
 
-  <!-- SUBSCRIPTION -->
+  <!-- subscription -->
   <div id="screen-subscription" class="screen">
     <button class="back-btn" onclick="showScreen('main')">◀ MENU</button>
     <div class="subscription-dialogue">
@@ -290,7 +290,7 @@
     </div>
   </div>
 
-  <!-- QUIT -->
+  <!-- quit -->
   <div id="screen-quit" class="screen">
     <div class="quit-box">
       <h2>ARE YOU SURE?</h2>
