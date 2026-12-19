@@ -123,8 +123,41 @@ function advanceOmerDialogue() {
   omerDialogueStep = 1;
 }
 
+const payReplies = {
+  coffee: "Accepted. Delivery next time we meet, no sugar.",
+  tea: "Accepted. Ince belli glass only, I'm not negotiating.",
+  tool: "Accepted. See you there in 10,000 days.",
+  card: "Card declined. We only take caffeine and concert tickets here."
+};
+
+function openCheckout() {
+  playSelectSound();
+  document.querySelector('.fake-subscribe-btn').style.display = 'none';
+  document.getElementById('checkout').classList.add('visible');
+}
+
+function pay(method) {
+  playSelectSound();
+  document.getElementById('pay-message').textContent = payReplies[method];
+  if (method === 'card') return; // kart geçmez
+
+  document.querySelectorAll('.pay-btn').forEach(b => b.disabled = true);
+  document.getElementById('pay-stamp').classList.add('visible');
+}
+
+function resetCheckout() {
+  const btn = document.querySelector('.fake-subscribe-btn');
+  const box = document.getElementById('checkout');
+  if (btn) btn.style.display = '';
+  if (box) box.classList.remove('visible');
+  document.getElementById('pay-message').textContent = '';
+  document.getElementById('pay-stamp').classList.remove('visible');
+  document.querySelectorAll('.pay-btn').forEach(b => b.disabled = false);
+}
+
 function resetOmerDialogue() {
   omerDialogueStep = 0;
+  resetCheckout();
   const scene = document.getElementById('omer-scene');
   const actions = document.getElementById('subscribe-actions');
   if (scene) scene.src = 'speech/omer-hello.png';

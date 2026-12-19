@@ -293,7 +293,21 @@
       <img id="omer-scene" class="dialogue-scene" src="speech/omer-hello.png" alt="Ömer Kaan Keskiner" onclick="advanceOmerDialogue()">
     </div>
     <div id="subscribe-actions" class="subscribe-actions">
-      <button class="fake-subscribe-btn">Subscribe</button>
+      <button class="fake-subscribe-btn" onclick="openCheckout()">Subscribe</button>
+      <!-- ödeme ekranı, para yok kahve var -->
+      <div id="checkout" class="checkout-box">
+        <h2>CHECKOUT</h2>
+        <p class="checkout-plan">Only Fan Plan <span>/ month</span></p>
+        <p class="checkout-sub">Choose your payment method:</p>
+        <div class="pay-options">
+          <button class="pay-btn" onclick="pay('coffee')">☕ A Coffee</button>
+          <button class="pay-btn" onclick="pay('tea')">🍵 A Glass of Tea</button>
+          <button class="pay-btn" onclick="pay('tool')">🎟️ TOOL Concert Ticket</button>
+          <button class="pay-btn" onclick="pay('card')">💳 Credit Card</button>
+        </div>
+        <p id="pay-message" class="pay-message"></p>
+        <div id="pay-stamp" class="pay-stamp">PAYMENT RECEIVED</div>
+      </div>
       <!-- p class="exes-note">...or, for a more detailed review, feel free to contact one of my exes.</p -->
     </div>
   </div>
