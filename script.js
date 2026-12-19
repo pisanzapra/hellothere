@@ -71,6 +71,30 @@ function toggleAudio() {
   }
 }
 
+// tr/en, şimdilik sadece baloncuklar değişiyor
+let lang = 'en';
+try { lang = localStorage.getItem('lang') || (navigator.language.startsWith('tr') ? 'tr' : 'en'); } catch (e) {}
+
+function bubble(name) {
+  return lang === 'tr' ? 'speech/tr/' + name : 'speech/' + name;
+}
+
+function applyLang() {
+  document.getElementById('lang-toggle').textContent = lang === 'tr' ? 'EN' : 'TR';
+  // ekrandaki baloncuğu da anında çevir
+  ['igor-scene', 'omer-scene'].forEach(id => {
+    const img = document.getElementById(id);
+    if (img) img.src = bubble(img.src.split('/').pop());
+  });
+}
+
+function toggleLang() {
+  playSelectSound();
+  lang = lang === 'tr' ? 'en' : 'tr';
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+  applyLang();
+}
+
 // igor konuşmaları
 let hasLeftMainScreen = false; 
 
@@ -90,13 +114,13 @@ function selectChoice(choice, event) {
   const scene = document.getElementById('igor-scene');
 
   if (choice === 'gtk') {
-    scene.src = 'speech/igor-as-you-wish.png';
+    scene.src = bubble('igor-as-you-wish.png');
     scene.onclick = () => { showScreen('gtk'); };
   } else if (choice === 'quit') {
-    scene.src = 'speech/igor-not-recommend.png';
+    scene.src = bubble('igor-not-recommend.png');
     scene.onclick = () => { showScreen('quit'); };
   } else if (choice === 'subscription') {
-    scene.src = 'speech/igor-interesting-choice.png';
+    scene.src = bubble('igor-interesting-choice.png');
     scene.onclick = () => { showScreen('subscription'); };
   }
 }
@@ -105,7 +129,7 @@ function resetDialogue() {
   const scene = document.getElementById('igor-scene');
   if (!scene) return;
 
-  scene.src = hasLeftMainScreen ? 'speech/igor-welcome-back.png' : 'speech/igor-welcome.png';
+  scene.src = hasLeftMainScreen ? bubble('igor-welcome-back.png') : bubble('igor-welcome.png');
   scene.onclick = showChoices;
 
   const choicesContainer = document.getElementById('p5-choices');
@@ -118,14 +142,14 @@ let omerDialogueStep = 0;
 function advanceOmerDialogue() {
   if (omerDialogueStep !== 0) return;
   playSelectSound();
-  document.getElementById('omer-scene').src = 'speech/omer-subscribe-pitch.png';
+  document.getElementById('omer-scene').src = bubble('omer-subscribe-pitch.png');
   document.getElementById('subscribe-actions').classList.add('visible');
   omerDialogueStep = 1;
 }
 
 const payReplies = {
-  coffee: "Accepted. Delivery next time we meet, no sugar.",
-  tea: "Accepted. Ince belli glass only, I'm not negotiating.",
+  coffee: "Buy Me a Coffee is under construction 🚧 How about a glass of tea instead?",
+  tea: "Accepted. Tulip glass only, I'm not negotiating.",
   tool: "Accepted. See you there in 10,000 days.",
   card: "Card declined. We only take caffeine and concert tickets here."
 };
@@ -140,8 +164,12 @@ function pay(method) {
   playSelectSound();
   document.getElementById('pay-message').textContent = payReplies[method];
   if (method === 'card') return; // kart geçmez
+  if (method === 'coffee') { // bmc hesabı açılana kadar çaya yönlendir
+    document.querySelector('.pay-btn[data-pay="tea"]').classList.add('nudge');
+    return;
+  }
 
-  document.querySelectorAll('.pay-btn').forEach(b => b.disabled = true);
+  document.querySelectorAll('.pay-btn').forEach(b => { b.disabled = true; b.classList.remove('nudge'); });
   document.getElementById('pay-stamp').classList.add('visible');
 }
 
@@ -152,7 +180,7 @@ function resetCheckout() {
   if (box) box.classList.remove('visible');
   document.getElementById('pay-message').textContent = '';
   document.getElementById('pay-stamp').classList.remove('visible');
-  document.querySelectorAll('.pay-btn').forEach(b => b.disabled = false);
+  document.querySelectorAll('.pay-btn').forEach(b => { b.disabled = false; b.classList.remove('nudge'); });
 }
 
 function resetOmerDialogue() {
@@ -160,7 +188,7 @@ function resetOmerDialogue() {
   resetCheckout();
   const scene = document.getElementById('omer-scene');
   const actions = document.getElementById('subscribe-actions');
-  if (scene) scene.src = 'speech/omer-hello.png';
+  if (scene) scene.src = bubble('omer-hello.png');
   if (actions) actions.classList.remove('visible');
 }
 
@@ -448,4 +476,5 @@ if (trollBtn) {
   });
 }
 
+applyLang();
 applyTheme('main');

@@ -23,6 +23,7 @@
 
   <div id="track-info" class="track-info"></div>
   <button id="audio-toggle" class="audio-toggle" onclick="toggleAudio()" aria-label="Müziği aç/kapat">🔊</button>
+  <button id="lang-toggle" class="lang-toggle" onclick="toggleLang()" aria-label="Dil / Language">TR</button>
   <audio id="bgm" loop></audio>
 
   <!-- sertifika büyütme -->
@@ -301,7 +302,7 @@
         <p class="checkout-sub">Choose your payment method:</p>
         <div class="pay-options">
           <button class="pay-btn" onclick="pay('coffee')">☕ A Coffee</button>
-          <button class="pay-btn" onclick="pay('tea')">🍵 A Glass of Tea</button>
+          <button class="pay-btn" data-pay="tea" onclick="pay('tea')">🍵 A Glass of Tea</button>
           <button class="pay-btn" onclick="pay('tool')">🎟️ TOOL Concert Ticket</button>
           <button class="pay-btn" onclick="pay('card')">💳 Credit Card</button>
         </div>
