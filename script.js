@@ -103,6 +103,7 @@ function applyLang() {
     el.textContent = lang === 'tr' ? trText[el.dataset.i18n] : el.dataset.en;
   });
   if (lastPay) document.getElementById('pay-message').textContent = payReplies[lang][lastPay];
+  if (typeof updateDate === 'function') updateDate();
   // ekrandaki baloncuğu da anında çevir
   ['igor-scene', 'omer-scene'].forEach(id => {
     const img = document.getElementById(id);
@@ -125,6 +126,7 @@ function showChoices() {
   const choicesContainer = document.getElementById('p5-choices');
   if (choicesContainer) {
     choicesContainer.style.display = 'flex';
+    choicesContainer.querySelector('.p5-choice-btn').focus({ preventScroll: true });
   }
 }
 
@@ -230,6 +232,9 @@ function showScreen(screenId) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   const target = document.getElementById('screen-' + screenId);
   if (target) target.classList.add('active');
+  document.body.dataset.screen = screenId;
+  const menu = document.querySelector('.menu-container');
+  if (menu) menu.classList.remove('kb-open');
 
   if (screenId === 'main') {
     resetDialogue(); 
@@ -333,6 +338,7 @@ function playSelectSound() {
 
 document.querySelectorAll('.menu-item, .p5-choice-btn').forEach(item => {
   item.addEventListener('mouseenter', playHoverSound);
+  item.addEventListener('focus', () => { if (item.matches(':focus-visible')) playHoverSound(); });
 });
 
 // ZA WARUDO efekti
@@ -489,24 +495,117 @@ function updateQuitMessage(count) {
   }
 }
 
+function dodgeQuit(btn) {
+  dodgeCount++;
+  updateQuitMessage(dodgeCount);
+
+  // telefonda ekrandan kaçıp kaybolmasın diye sınırlı
+  const r = btn.getBoundingClientRect();
+  const baseX = r.left - trollBtnX;
+  const baseY = r.top - trollBtnY;
+  const pick = (base, size, max, range) => {
+    const lo = Math.max(10 - base, -range);
+    const hi = Math.min(max - size - 10 - base, range);
+    return hi > lo ? Math.floor(lo + Math.random() * (hi - lo)) : 0;
+  };
+  trollBtnX = pick(baseX, r.width, window.innerWidth, 200);
+  trollBtnY = pick(baseY, r.height, window.innerHeight, 150);
+
+  btn.style.transition = 'none';
+  btn.style.position = 'relative';
+  btn.style.transform = `translate(${trollBtnX}px, ${trollBtnY}px)`;
+  playHoverSound();
+}
+
 const trollBtn = document.querySelector('.btn-troll-yes');
 if (trollBtn) {
   trollBtn.addEventListener('mouseenter', function() {
-    if (sudoMode) return; 
-
-    dodgeCount++;
-    updateQuitMessage(dodgeCount);
-
-    const randomX = Math.floor(Math.random() * 400) - 200; 
-    const randomY = Math.floor(Math.random() * 300) - 150;
-    
-    this.style.transition = 'none'; 
-    this.style.position = 'relative';
-    this.style.transform = `translate(${randomX}px, ${randomY}px)`;
-    
-    playHoverSound();
+    if (sudoMode) return;
+    dodgeQuit(this);
   });
+  // telefonda parmak değince kaç, tıklama hiç gerçekleşmesin
+  trollBtn.addEventListener('touchstart', function(e) {
+    if (sudoMode) return;
+    e.preventDefault();
+    dodgeQuit(this);
+  }, { passive: false });
 }
 
+// klavyeyle gezme: oklar, enter, esc
+function currentScreen() {
+  const s = document.querySelector('.screen.active');
+  return s ? s.id.replace('screen-', '') : 'main';
+}
+
+function moveFocus(list, dir) {
+  const i = list.indexOf(document.activeElement);
+  const next = i === -1 ? 0 : (i + dir + list.length) % list.length;
+  list[next].focus({ preventScroll: true });
+  return list[next];
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.getElementById('cert-modal').classList.contains('active')) return;
+  const screen = currentScreen();
+  const dir = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+  const onButton = document.activeElement && document.activeElement.tagName === 'BUTTON';
+
+  if (e.key === 'Escape' && screen !== 'main') {
+    showScreen('main');
+    return;
+  }
+
+  if (screen === 'main') {
+    const choices = document.getElementById('p5-choices');
+    if (dir && choices.style.display === 'flex') {
+      e.preventDefault();
+      moveFocus([...choices.querySelectorAll('.p5-choice-btn')], dir);
+    } else if (e.key === 'Enter' && !onButton) {
+      e.preventDefault(); // yoksa aynı enter yeni odaklanan seçeneğe de basıyor
+      document.getElementById('igor-scene').click();
+    }
+  }
+
+  if (screen === 'gtk' && dir) {
+    e.preventDefault();
+    // çiçek menü normalde hover'da açılıyor, gizliyken odaklanılamıyor
+    document.querySelector('.menu-container').classList.add('kb-open');
+    const items = [...document.querySelectorAll('.persona-menu .menu-item')];
+    if (!items.includes(document.activeElement)) {
+      // ilk basışta açık olan bölümden başla
+      const activeId = document.querySelector('.section-content.active').id;
+      const current = items.find(b => b.getAttribute('onclick').includes(`'${activeId}'`));
+      current.focus({ preventScroll: true });
+    } else {
+      moveFocus(items, dir).click();
+    }
+  }
+
+  if (screen === 'subscription' && e.key === 'Enter' && !onButton) {
+    e.preventDefault();
+    document.getElementById('omer-scene').click();
+  }
+}, true); // capture: sertifika açıkken esc önce onu kapatsın, ana menüye atmasın
+
+// fare kullanılınca klavye modunu kapat
+document.addEventListener('mousedown', () => {
+  const menu = document.querySelector('.menu-container');
+  if (menu) menu.classList.remove('kb-open');
+});
+
+// p5 tarzı tarih
+function updateDate() {
+  const now = new Date();
+  const days = lang === 'tr'
+    ? ['PAZ', 'PZT', 'SAL', 'ÇAR', 'PER', 'CUM', 'CMT']
+    : ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const m = now.getMonth() + 1;
+  const d = now.getDate();
+  document.getElementById('p5-date-num').textContent = lang === 'tr' ? `${d}/${m}` : `${m}/${d}`;
+  document.getElementById('p5-date-day').textContent = days[now.getDay()];
+}
+setInterval(updateDate, 60000);
+
+document.body.dataset.screen = 'main';
 applyLang();
 applyTheme('main');

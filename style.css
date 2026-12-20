@@ -159,7 +159,8 @@ body::before {
   transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.p5-choice-btn:hover {
+.p5-choice-btn:hover,
+.p5-choice-btn:focus-visible {
   background-color: #081d8c; 
   color: #fff;
   border-color: #fff;
@@ -221,7 +222,8 @@ body::before {
   font-size: 1rem;
 }
 
-.back-btn:hover {
+.back-btn:hover,
+.back-btn:focus-visible {
   background-color: #fff;
   color: #000;
 }
@@ -537,7 +539,8 @@ body.time-stop-invert .btn-troll-yes {
   pointer-events: none; 
 }
 
-.menu-container:hover .avatar-img {
+.menu-container:hover .avatar-img,
+.menu-container.kb-open .avatar-img {
   transform: scale(1.05);
 }
 
@@ -617,14 +620,16 @@ body.time-stop-invert .btn-troll-yes {
 .persona-menu .menu-item:nth-child(5) { --angle: -85deg; }
 .persona-menu .menu-item:nth-child(6) { --angle: -105deg; }
 
-.menu-container:hover .menu-item {
+.menu-container:hover .menu-item,
+.menu-container.kb-open .menu-item {
   opacity: 1;
   visibility: visible;
   --radius: 135px; 
   transform: rotate(var(--angle)) translateX(var(--radius));
 }
 
-.menu-item:hover {
+.menu-item:hover,
+.menu-item:focus-visible {
   background-color: #e60012; 
   --radius: 150px; 
   transform: rotate(var(--angle)) translateX(var(--radius)) scale(1.1);
@@ -632,11 +637,13 @@ body.time-stop-invert .btn-troll-yes {
   z-index: 30; 
 }
 
-.menu-item:hover::after {
+.menu-item:hover::after,
+.menu-item:focus-visible::after {
   background-color: #e60012;
 }
 
-.menu-item:hover .inverted-letter {
+.menu-item:hover .inverted-letter,
+.menu-item:focus-visible .inverted-letter {
   background-color: #000;
   color: #fff;
   box-shadow: 2px 2px 0px #fff;
@@ -1003,7 +1010,8 @@ img { max-width: 100%; height: auto; }
     font-size: 1.25rem;
     transform: skewX(-10deg);
   }
-  .p5-choice-btn:hover {
+  .p5-choice-btn:hover,
+  .p5-choice-btn:focus-visible {
     transform: skewX(-10deg) scale(1.02);
   }
   .dialogue-section {
@@ -1036,7 +1044,9 @@ img { max-width: 100%; height: auto; }
   }
   .menu-item,
   .menu-container:hover .menu-item,
-  .menu-item:hover {
+  .menu-item:hover,
+  .menu-container.kb-open .menu-item,
+  .menu-item:focus-visible {
     position: static !important;
     transform: none !important;
     opacity: 1 !important;
@@ -1044,7 +1054,8 @@ img { max-width: 100%; height: auto; }
     width: 100%;
     margin-left: 20px; 
   }
-  .menu-item:hover {
+  .menu-item:hover,
+  .menu-item:focus-visible {
     filter: drop-shadow(-4px 4px 0px #000);
   }
 }
@@ -1089,4 +1100,59 @@ img { max-width: 100%; height: auto; }
 
 @media (max-width: 420px) {
   .cert-grid { grid-template-columns: 1fr; }
+}
+
+/* klavyede tarayıcının mavi çerçevesi yerine hover görünümü */
+.menu-item:focus-visible,
+.p5-choice-btn:focus-visible,
+.back-btn:focus-visible {
+  outline: none;
+}
+
+/* p5 tarih köşesi */
+.p5-date {
+  position: fixed;
+  top: 18px;
+  left: 26px;
+  z-index: 15;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  transform: skewX(-10deg) rotate(-5deg);
+}
+
+#p5-date-num {
+  font-size: 3.2rem;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 2px #000;
+  text-shadow: 4px 4px 0 #e60012;
+}
+
+#p5-date-day {
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  padding: 2px 8px;
+  margin-bottom: 6px;
+  background: #fff;
+  color: #000;
+  box-shadow: 3px 3px 0 #e60012;
+}
+
+/* diğer ekranlarda menü butonunun altına insin */
+body:not([data-screen="main"]) .p5-date {
+  top: 74px;
+}
+
+@media (max-width: 640px) {
+  #p5-date-num { font-size: 2.2rem; }
+  #p5-date-day { font-size: 0.85rem; }
+  /* telefonda sadece ana ekranda, diğerlerinde yer yok */
+  body:not([data-screen="main"]) .p5-date { display: none; }
+}
+
+/* klavyeyle açılınca görünürlük animasyonsuz gelsin, yoksa odaklanamıyor */
+.menu-container.kb-open .menu-item {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease, filter 0.3s ease, background-color 0.2s ease;
 }
