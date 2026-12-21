@@ -797,13 +797,15 @@ hr {
   font-size: 1.05rem;
 }
 
-#system a {
+#system a,
+.project-card a {
   color: #e60012;
   text-decoration: none;
   font-weight: bold;
 }
 
-#system a:hover {
+#system a:hover,
+.project-card a:hover {
   text-decoration: underline;
 }
 
