@@ -11,7 +11,10 @@ const themeMap = {
 };
 
 const bgm = document.getElementById('bgm');
-bgm.volume = 0.7; 
+// ses seviyeleri, çok yüksekti
+const MUSIC_VOLUME = 0.3;
+const SFX_VOLUME = 0.4;
+bgm.volume = MUSIC_VOLUME;
 const audioToggleBtn = document.getElementById('audio-toggle');
 const trackInfoDiv = document.getElementById('track-info');
 let audioOn = true; 
@@ -296,8 +299,14 @@ function attemptQuit() {
 
 // her seste yeni context açınca bir süre sonra ses kesiliyordu, tek tane yeter
 let sfxCtx = null;
+let sfxOut = null; // bütün efektler buradan geçiyor, tek yerden kısılsın
 function getSfxCtx() {
-  if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (!sfxCtx) {
+    sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+    sfxOut = sfxCtx.createGain();
+    sfxOut.gain.value = SFX_VOLUME;
+    sfxOut.connect(sfxCtx.destination);
+  }
   if (sfxCtx.state === 'suspended') sfxCtx.resume();
   return sfxCtx;
 }
@@ -313,7 +322,7 @@ function playHoverSound() {
     gain.gain.setValueAtTime(0.05, ctx.currentTime);
     gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.08);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(sfxOut);
     osc.start();
     osc.stop(ctx.currentTime + 0.08);
   } catch(e) {}
@@ -330,7 +339,7 @@ function playSelectSound() {
     gain.gain.setValueAtTime(0.1, ctx.currentTime);
     gain.gain.linearRampToValueAtTime(0.01, ctx.currentTime + 0.12);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(sfxOut);
     osc.start();
     osc.stop(ctx.currentTime + 0.12);
   } catch(e) {}
@@ -355,7 +364,7 @@ function playTimeStopSound() {
     bassGain.gain.setValueAtTime(0.35, now);
     bassGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
     bass.connect(bassGain);
-    bassGain.connect(ctx.destination);
+    bassGain.connect(sfxOut);
     bass.start(now);
     bass.stop(now + duration);
 
@@ -371,7 +380,7 @@ function playTimeStopSound() {
       tickGain.gain.setValueAtTime(0.12, t);
       tickGain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
       tickOsc.connect(tickGain);
-      tickGain.connect(ctx.destination);
+      tickGain.connect(sfxOut);
       tickOsc.start(t);
       tickOsc.stop(t + 0.05);
     }
@@ -384,7 +393,7 @@ let timeStopAudioStopTimer = null;
 function playTimeStopAudioFile() {
   try {
     const timeStopAudio = new Audio('songs/timestop2.mp3');
-    timeStopAudio.volume = 1;
+    timeStopAudio.volume = SFX_VOLUME;
     timeStopAudioInstance = timeStopAudio;
     timeStopAudio.play().catch(() => {});
 
