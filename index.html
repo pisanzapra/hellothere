@@ -203,39 +203,51 @@
 </div>
 
         <!-- projeler -->
-        <div id="equip" class="section-content">
-          <h2>EQUIPPED PROJECTS</h2>
-          <div class="project-card">
-            <h4>Designing and Developing a ToT Discriminator Board for Radiation Detectors <span class="date">2025-2026</span></h4>
-            <p>Graduation/senior project. Designed and fabricated an LVDS-based window-comparator and Time-over-Threshold discriminator PCB at İZÜ NAR.</p>
-	    <a href="https://indico.cern.ch/event/1675062/contributions/7121786/attachments/3294200/5891115/OmerKaanKESKINER_YEFIST26.pdf" target="_blank" rel="noopener">Details</a>
-          </div>
-	<div class="project-card">
-            <h4>Triangala <span class="date">Ongoing</span></h4>
-            <p>Working on a TD-learning based agent for classic Turkish game, Mangala for 3+ players.</p>
-	    <a href="https://github.com/pisanzapra/triangala" target="_blank" rel="noopener">GitHub</a>
-          </div>
-          <div class="project-card">
-            <h4>PETcycle <span class="date">Ongoing</span></h4>
-            <p>Currently working on recycling PET-based materials and outdated scintillators with the aim of repurposing them for advanced applications. The project involves processing these materials to make them suitable for 3D printing and fabricating new, efficient scintillators.</p>
-	    <a href="https://nar.izu.edu.tr" target="_blank" rel="noopener">Details</a>
-          </div>
-          <div class="project-card">
-            <h4>PlatformBot <span class="date">2024</span></h4>
-            <p>Developed a UGV (Unmanned Ground Vehicle) capable of random navigation within a defined area, with an IMU-based, three-axis dynamic landing platform simulating the sea surface and its randomness.</p>
-	    <a href="https://github.com/pisanzapra/platformbot" target="_blank" rel="noopener">GitHub</a>
-          </div>
-          <div class="project-card">
-            <h4>Absolute C-Nema <span class="date">2024</span></h4>
-            <p>Cross-platform cinema-management application built in C++ for Windows and Linux.</p>
-	    <a href="https://github.com/pisanzapra/absolute_c-nema" target="_blank" rel="noopener">GitHub</a>
-          </div>
-          <div class="project-card">
-            <h4>My Limitless Holiday <span class="date">2018-2019</span></h4>
-            <p>Developed a mobile application with many sensors and indicators supporting inclusive holidays for people with disabilities. Developed for Android as a proof of concept.</p>
-	    <a href="https://github.com/pisanzapra/TatilimEngelsiz" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
+<div id="equip" class="section-content">
+  <h2>EQUIPPED PROJECTS</h2>
+
+  <div class="project-card">
+    <h4>Designing and Developing a ToT Discriminator Board for Radiation Detectors <span class="date">2025-2026</span></h4>
+    <p>My graduation project at İZÜ NAR: a front-end board that picks out detector pulses within a chosen energy window and measures their Time-over-Threshold. Each pulse is compared against low, high and ToT thresholds in parallel using LVDS receivers as fast comparators. Hardware veto logic rejects pulses outside the window, and an analog integrator turns the ToT width of valid ones into a voltage. I designed and simulated it in KiCad and SPICE, fabricated the PCB, and presented the work at YEFİST 2026.</p>
+    <a href="https://indico.cern.ch/event/1675062/contributions/7121786/attachments/3294200/5891115/OmerKaanKESKINER_YEFIST26.pdf" target="_blank" rel="noopener">Details</a>
+  </div>
+
+  <div class="project-card">
+    <h4>Güçürtme <span class="date">Ongoing</span></h4>
+    <p>Güçürtme is a parametric family of mancala (Mangala) variants for two to five players. I generated 3,680 rule sets and measured how often each seat wins against a search-based agent, to find out which rules make the seating order matter least. A paper on the three-player case is under submission.</p>
+    <a href="https://github.com/pisanzapra/triangala" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+  <div class="project-card">
+    <h4>Triangala <span class="date">2026</span></h4>
+    <p>Triangala extends Mangala, the traditional Turkish mancala game, from two players to three. I first trained a two-player agent in C++. Tabular Q-learning failed because the state space was too large, so I moved to TD learning over 26 board features. For three players I built a Max<sup>n</sup> search engine and simulated thousands of games to compare rules. The classic opposite-pit capture favored the first player, while even-number capture gave each seat about a third of the wins in random play.</p>
+    <a href="https://github.com/pisanzapra/triangala" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+  <div class="project-card">
+    <h4>PETcycle <span class="date">Ongoing</span></h4>
+    <p>PETcycle explores whether PET-based waste and outdated scintillators can be turned into new radiation detector materials. We are working on processing them into a form suitable for 3D printing, with the goal of fabricating new, efficient scintillators.</p>
+    <a href="https://nar.izu.edu.tr" target="_blank" rel="noopener">Details</a>
+  </div>
+
+  <div class="project-card">
+    <h4>PlatformBot <span class="date">2024</span></h4>
+    <p>PlatformBot is an unmanned ground vehicle that carries a moving landing platform for drones, built by a three-person team. The vehicle wanders randomly within a defined area: a Raspberry Pi picks the direction, and an Arduino drives the motors at constant or randomly changing speed. On top, an IMU-based three-axis platform moves independently to imitate the unpredictable motion of the sea surface.</p>
+    <a href="https://github.com/pisanzapra/platformbot" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+  <div class="project-card">
+    <h4>Absolute C-Nema <span class="date">2024</span></h4>
+    <p>A cinema simulation that runs entirely in the terminal, written in C++ for Windows and Linux as a two-person course project. Users pick a movie, book seats on a live seating plan, and then watch the movie play out as timed text. The films are parodies we wrote ourselves.</p>
+    <a href="https://github.com/pisanzapra/absolute_c-nema" target="_blank" rel="noopener">GitHub</a>
+  </div>
+
+  <div class="project-card">
+    <h4>My Limitless Holiday <span class="date">2018-2019</span></h4>
+    <p>An Android proof of concept that helps people with disabilities plan a holiday. Users can browse and book hotels, including thermal resorts, arrange a companion for the trip, and reach a dedicated emergency screen. Built with MIT App Inventor, it uses the phone's location, accelerometer and proximity sensors.</p>
+    <a href="https://github.com/pisanzapra/TatilimEngelsiz" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div>
 
         <!-- quests -->
         <div id="quests" class="section-content">
