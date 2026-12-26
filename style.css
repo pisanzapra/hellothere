@@ -809,6 +809,22 @@ hr {
   text-decoration: underline;
 }
 
+/* EQUIP: açıklamalar ve bağlantılar kalın olmasın, başlık (h4) Anton ile ayrışsın.
+   Anton tek ağırlıklı kalın bir font olduğu için normal ağırlık ancak farklı bir fontla olur.
+   Oswald: Anton'un ince kardeşi, başlığa en yakın görünüm.
+   Daha ferah/okunaklı bir alternatif istersen 'Barlow Condensed' dene (1.3rem; index.html'deki font linkini de değiştir).
+   ESKİ HAL (her şey Anton): bu bloğu silince geri döner. */
+#equip .project-card p,
+#equip .project-card a {
+  font-family: 'Oswald', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+}
+
+#equip .project-card p {
+  line-height: 1.55;
+}
+
 /* dönen achievements/certs kartı */
 .quest-card {
   perspective: 1000px;
