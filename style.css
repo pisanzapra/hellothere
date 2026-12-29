@@ -809,6 +809,22 @@ hr {
   text-decoration: underline;
 }
 
+/* Okunaklılık: STATS ve EQUIP gövde metni birlikte.
+   Anton kalın ve sıkı bir font; harf arası açılır, saf beyaz yerine yumuşak beyaz kullanılır.
+   Geri almak için bu bloğu sil. */
+#stats p,
+#stats li,
+#equip .project-card p {
+  letter-spacing: 0.03em;
+  word-spacing: -0.1em; /* harf aralığıyla birlikte kelime boşluğu fazla açılıyordu */
+  color: #e6e6e6;
+}
+
+/* EQUIP: satır uzunluğu sınırlı (~70 karakter), göz satır başını kolay bulsun */
+#equip .project-card p {
+  max-width: 34em;
+}
+
 /* kartta iki bağlantı varsa (ör. Play + GitHub) arası açılsın */
 #equip .project-card a + a {
   margin-left: 18px;
