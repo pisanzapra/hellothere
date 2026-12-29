@@ -825,6 +825,19 @@ hr {
   line-height: 1.55;
 }
 
+/* kartta iki bağlantı varsa (ör. Play + GitHub) arası açılsın */
+#equip .project-card a + a {
+  margin-left: 18px;
+}
+
+/* EQUIP uzun olduğu için eğik panel sayfayı yana taşırıyordu: masaüstünde panel içinde kaydır */
+@media (min-width: 901px) {
+  .content-panel:has(#equip.active) {
+    max-height: 82vh;
+    overflow-y: auto;
+  }
+}
+
 /* dönen achievements/certs kartı */
 .quest-card {
   perspective: 1000px;
